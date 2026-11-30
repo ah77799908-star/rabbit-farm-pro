@@ -77,7 +77,7 @@
         '<div class="m">' + fmt(x.date) + (x.dose ? ' • الجرعة ' + esc(x.dose) : '') + (x.note ? ' • ' + esc(x.note) : '') + '</div>' +
         (x.next ? '<div class="m">الجرعة الجاية ' + fmt(x.next) + (left < 0 ? ' (متأخرة)' : '') + '</div>' : '') + '</span>' +
         '<span>' + (x.done ? '<span class="tag b">تمت</span>' : x.next ? '<button class="btn s sm" onclick="UI.doneInj(\'' + x.id + '\')">تمت</button>' : '') +
-        '</span></div><div class="chips wrap mt6"><button onclick="UI.delItem(\'inj\',\'' + x.id + '\',\'حقنة\')">🗑️ حذف</button></div></div>';
+        '</span></div><div class="chips wrap mt6"><button onclick="UI.injEdit(\'' + x.id + '\')">✏️ تعديل</button><button onclick="UI.delItem(\'inj\',\'' + x.id + '\',\'حقنة\')">🗑️ حذف</button></div></div>';
     }).join('') : '<div class="card empty">لسه مفيش حقن مسجلة</div>';
     return h;
   }
@@ -93,7 +93,7 @@
         (Core.medDays(x).length === 7 ? 'كل يوم' : Core.DAYS.filter(function (d) { return Core.medDays(x).indexOf(d[0]) >= 0; }).map(function (d) { return d[1]; }).join('، ')) +
         (x.dose ? ' • ' + esc(x.dose) : '') + '</div></span>' +
         '<span>' + (active ? '<span class="tag o">جاري</span>' : '<span class="tag x">خلص</span>') + '</span></div>' +
-        '<div class="chips wrap mt6"><button onclick="UI.delItem(\'meds\',\'' + x.id + '\',\'دواء\')">🗑️ حذف</button></div></div>';
+        '<div class="chips wrap mt6"><button onclick="UI.medEdit(\'' + x.id + '\')">✏️ تعديل</button><button onclick="UI.delItem(\'meds\',\'' + x.id + '\',\'دواء\')">🗑️ حذف</button></div></div>';
     }).join('') : '<div class="card empty">لسه مفيش أدوية</div>';
 
     h += '<div class="card"><h3>🗓️ جدول الأسبوع</h3>' + Core.DAYS.map(function (d) {
@@ -127,7 +127,7 @@
     h += '<div class="card"><h3>✅ اللي اتعمل</h3>' +
       ((s.vaxLog || []).length ? (s.vaxLog || []).slice().sort(function (a, b) { return b.date.localeCompare(a.date); }).slice(0, 20).map(function (x) {
         return '<div class="row"><span>' + esc(x.name) + ' — دفعة ' + esc(Core.batchName(s, x.ref)) + '<div class="m">' + fmt(x.date) + '</div></span>' +
-          '<button class="btn d sm" onclick="UI.delItem(\'vaxLog\',\'' + x.id + '\',\'تحصين\')">🗑️</button></div>';
+          UI.editBtn('vaxLogEdit', x.id) + '<button class="btn d sm" onclick="UI.delItem(\'vaxLog\',\'' + x.id + '\',\'تحصين\')">🗑️</button></div>';
       }).join('') : '<div class="m">لسه مفيش</div>') + '</div>';
     return h;
   }
@@ -143,7 +143,7 @@
       var who = x.kind === 'batch' ? 'دفعة ' + Core.batchName(s, x.ref) : (x.kind === 'doe' ? 'أنثى ' : 'ذكر ') + Core.animalLabel(s, x.ref);
       return '<div class="row"><span>☠️ ' + esc(who) + (x.cause ? ' — ' + esc(x.cause) : '') +
         '<div class="m">' + fmt(x.date) + ' • ' + (x.count || 1) + ' أرنب</div></span>' +
-        '<button class="btn d sm" onclick="UI.delItem(\'deaths\',\'' + x.id + '\',\'سجل نافق\')">🗑️</button></div>';
+        UI.editBtn('deathEdit', x.id) + '<button class="btn d sm" onclick="UI.delItem(\'deaths\',\'' + x.id + '\',\'سجل نافق\')">🗑️</button></div>';
     }).join('') + '</div>' : '<div class="card empty">مفيش نافق مسجل</div>';
     return h;
   }
@@ -178,7 +178,7 @@
       return '<div class="row"><span>' + x.count + ' أرنب' + (c ? ' — ' + esc(c.name) : '') +
         '<div class="m">' + fmt(x.date) + (x.weight ? ' • ' + x.weight + ' كجم' : '') + (x.kilo ? ' × ' + x.kilo : '') +
         (x.doe ? ' • أم ' + esc(Core.doeNum(s, x.doe)) : '') + (x.paid === false ? ' • آجل' : '') + '</div></span>' +
-        '<span><b>' + num(x.total) + '</b> <button class="btn d sm" onclick="UI.delItem(\'sales\',\'' + x.id + '\',\'بيع\')">🗑️</button></span></div>';
+        '<span><b>' + num(x.total) + '</b> ' + UI.editBtn('saleEdit', x.id) + '<button class="btn d sm" onclick="UI.delItem(\'sales\',\'' + x.id + '\',\'بيع\')">🗑️</button></span></div>';
     }).join('') + '</div>' : '<div class="empty">مفيش مبيعات الشهر ده</div>';
     return h;
   }
@@ -272,7 +272,7 @@
     if (log.length) h += '<div class="card"><h3>آخر الاستهلاك</h3>' + log.map(function (x) {
       var f = (s.feed || []).find(function (y) { return y.id === x.feedId; });
       return '<div class="row"><span>' + esc(f ? f.name : '؟') + ' — ' + num(x.kg) + ' كجم<div class="m">' + fmt(x.date) + '</div></span>' +
-        '<button class="btn d sm" onclick="UI.delItem(\'feedLog\',\'' + x.id + '\',\'استهلاك\')">🗑️</button></div>';
+        UI.editBtn('feedLogEdit', x.id) + '<button class="btn d sm" onclick="UI.delItem(\'feedLog\',\'' + x.id + '\',\'استهلاك\')">🗑️</button></div>';
     }).join('') + '</div>';
     return h;
   }
