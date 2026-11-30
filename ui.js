@@ -334,12 +334,12 @@
       '<div class="card"><h3>🍼 الولادات (' + bs.length + ')</h3>' + (bs.length ? bs.map(function (b) {
         return '<div class="row"><span>' + fmt(b.date) + '<div class="m">الأب ' + esc(Core.animalLabel(s, b.buck) || '؟') + '</div></span>' +
           '<span>' + b.alive + ' حي' + (b.dead ? ' / ' + b.dead + ' نافق' : '') +
-          (b.weaned ? ' <span class="tag b">فُطم ' + b.weanedCount + '</span>' : '') + '</span></div>';
+          (b.weaned ? ' <span class="tag b">فُطم ' + b.weanedCount + '</span>' : '') + ' ' + UI.editBtn('birthEdit', b.id) + '</span></div>';
       }).join('') : '<div class="m">لا يوجد</div>') + '</div>' +
       '<div class="card"><h3>💕 التزاوجات (' + ms.length + ')</h3>' + (ms.length ? ms.map(function (m) {
         return '<div class="row"><span>' + fmt(m.date) + ' × ' + esc(Core.animalLabel(s, m.buck) || '؟') + '</span>' +
           '<span class="tag ' + (m.result === 'pending' ? 'o' : m.result === 'failed' ? 'r' : '') + '">' +
-          ({ pending: 'منتظرة', pregnant: 'حامل', born: 'ولدت', failed: 'فشلت' }[m.result] || m.result) + '</span></div>';
+          ({ pending: 'منتظرة', pregnant: 'حامل', born: 'ولدت', failed: 'فشلت' }[m.result] || m.result) + '</span> ' + UI.editBtn('matingEdit', m.id) + '</div>';
       }).join('') : '<div class="m">لا يوجد</div>') + '</div>' +
       (d.note ? '<div class="card m">📝 ' + esc(d.note) + '</div>' : '') +
       '<div class="acts mt8"><button class="btn d" onclick="UI.doeOut(\'' + id + '\')">' + (d.out ? '↩️ رجوع للخدمة' : '🚫 خارج الخدمة / نافقة') + '</button>' +
@@ -360,7 +360,7 @@
       '<div class="card"><h3>آخر التزاوجات</h3>' + (ms.length ? ms.slice(0, 8).map(function (m) {
         return '<div class="row"><span>' + fmt(m.date) + ' × ' + esc(Core.doeNum(s, m.doe)) + '</span>' +
           '<span class="tag ' + (m.result === 'pending' ? 'o' : m.result === 'failed' ? 'r' : '') + '">' +
-          ({ pending: 'منتظرة', pregnant: 'حامل', born: 'ولدت', failed: 'فشلت' }[m.result] || m.result) + '</span></div>';
+          ({ pending: 'منتظرة', pregnant: 'حامل', born: 'ولدت', failed: 'فشلت' }[m.result] || m.result) + '</span> ' + UI.editBtn('matingEdit', m.id) + '</div>';
       }).join('') : '<div class="m">لا يوجد</div>') + '</div>' +
       '<div class="card"><h3>الولادات</h3>' + (bs.length ? bs.slice(0, 8).map(function (x) {
         return '<div class="row"><span>' + fmt(x.date) + ' — أم ' + esc(Core.doeNum(s, x.doe)) + '</span><span>' + x.alive + ' حي</span></div>';
@@ -402,10 +402,10 @@
       '<button class="btn s" onclick="UI.custForm(\'' + id + '\')">✏️ تعديل</button></div>' +
       '<div class="card"><h3>المبيعات (' + sales.length + ')</h3>' + (sales.length ? sales.map(function (x) {
         return '<div class="row"><span>' + fmt(x.date) + ' — ' + x.count + ' أرنب<div class="m">' +
-          (x.weight ? x.weight + ' كجم' : '') + (x.paid === false ? ' • آجل' : ' • مدفوع') + '</div></span><b>' + num(x.total) + '</b></div>';
+          (x.weight ? x.weight + ' كجم' : '') + (x.paid === false ? ' • آجل' : ' • مدفوع') + '</div></span><span><b>' + num(x.total) + '</b> ' + UI.editBtn('saleEdit', x.id) + '</span></div>';
       }).join('') : '<div class="m">لا يوجد</div>') + '</div>' +
       '<div class="card"><h3>الدفعات (' + pays.length + ')</h3>' + (pays.length ? pays.map(function (x) {
-        return '<div class="row"><span>' + fmt(x.date) + (x.note ? ' — ' + esc(x.note) : '') + '</span><b>' + num(x.amount) + '</b></div>';
+        return '<div class="row"><span>' + fmt(x.date) + (x.note ? ' — ' + esc(x.note) : '') + '</span><span><b>' + num(x.amount) + '</b> ' + UI.editBtn('payEdit', x.id) + '</span></div>';
       }).join('') : '<div class="m">لا يوجد</div>') + '</div>' +
       '<div class="acts mt8"><button class="btn s" onclick="UI.closeS()">إغلاق</button></div>';
     UI.sheet('👤 ' + esc(c.name), body, true);
