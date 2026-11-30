@@ -1,6 +1,6 @@
-const C = 'rabbits-v1';
+const C = 'rabbits-v2';
 const A = ['./', './index.html', './styles.css', './manifest.webmanifest',
-  './core.js', './store.js', './ui.js', './ui-forms.js', './ui-tabs.js', './app.js'];
+  './core.js', './store.js', './ui.js', './ui-forms.js', './ui-tabs.js', './ui-edit.js', './app.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(A)).then(() => self.skipWaiting()));
 });
